@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 목록</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="list-container">
+        <h1>게시글 목록</h1>
+        
+        <div class="actions-top">
+            <a href="/posts/write" class="btn-primary">새 글 작성</a>
+            
+            <% if (isLoggedIn) { %>
+                <a href="/users/logout" class="btn-secondary logout-btn">로그아웃</a>
+            <% } else { %>
+                <a href="/users/login" class="btn-secondary logout-btn">로그인</a>
+            <% } %>
+        </div>
+
+        <table class="post-table">
+            <thead>
+                <tr>
+                    <th class="col-number">번호</th>
+                    <th class="col-title">제목</th>
+                    <th class="col-author">작성자</th>
+                    <th class="col-date">작성일</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (posts.length === 0) { %>
+                    <tr>
+                        <td colspan="4" class="no-posts">
+                            아직 작성된 게시글이 없습니다. 첫 글을 작성해 보세요!
+                        </td>
+                    </tr>
+                <% } else { %>
+                    <% posts.forEach(post => { %>
+                        <tr>
+                            <td><%= post.postNumber %></td> 
+                            <td class="title-cell">
+                                <a href="/posts/<%= post._id %>">
+                                    <%= post.title %>
+                                </a>
+                            </td>
+                            <td><%= post.authorUsername %></td>
+                            <td><%= post.createdAt.toLocaleDateString() %></td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

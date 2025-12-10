@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 수정</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>게시글 수정</h1>
+
+    <form action="/posts/<%= post._id %>" method="POST">
+        
+        <p><strong>번호:</strong> <%= post.postNumber %></p>
+        <p><strong>작성자:</strong> <%= post.authorUsername %></p>
+
+        <label for="title">제목:</label>
+        <input type="text" id="title" name="title" value="<%= post.title %>" required><br>
+
+        <label for="content">내용:</label>
+        <textarea id="content" name="content" rows="10" required><%= post.content %></textarea><br>
+
+        <button type="submit">수정 완료</button>
+    </form>
+
+    <a href="/posts/<%= post._id %>">취소 및 상세 보기로 돌아가기</a>
+</body>
+</html>

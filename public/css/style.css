@@ -1,0 +1,406 @@
+/* public/css/style.css - 최종 통합본 */
+
+/* --- 1. 기본 설정 및 레이아웃 --- */
+body {
+    font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+    background-color: #f8f9fa; /* 밝은 배경 */
+    margin: 0;
+    padding: 0;
+    color: #343a40;
+}
+
+/* --- 2. 컨테이너 스타일 (로그인/목록 공통) --- */
+.login-container, .list-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 60px auto;
+}
+
+/* 로그인 페이지 중앙 정렬 */
+.login-container {
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 목록 페이지 너비 설정 */
+.list-container {
+    max-width: 1100px;
+    text-align: left;
+}
+
+/* --- 3. 헤더 및 메시지 --- */
+h1 {
+    font-size: 2em;
+    color: #343a40;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.8em;
+    color: #343a40;
+    margin-bottom: 30px;
+}
+
+/* 메시지 영역 */
+.message-area {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.error-message, .success-message {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.95em;
+    margin-bottom: 10px;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+
+/* --- 4. 폼 및 입력 필드 공통 --- */
+.login-form, .write-form {
+    width: 100%;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.input-group input[type="email"],
+.input-group input[type="password"],
+.input-group input[type="text"],
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* --- 5. 버튼 공통 스타일 --- */
+.btn-primary, .btn-secondary {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    width: 100%; /* 로그인 버튼 너비 조정 */
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* --- 6. 로그인 페이지 전용 --- */
+.register-link {
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #6c757d;
+}
+
+.register-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- 7. 목록 페이지 전용 --- */
+
+/* 상단 액션 버튼 정렬 */
+.actions-top {
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 정렬 */
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* 테이블 스타일 */
+.post-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden; /* 경계선 처리를 위해 */
+}
+
+.post-table thead tr {
+    background-color: #f0f4f7;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.post-table th {
+    padding: 15px 10px;
+    text-align: center;
+    color: #495057;
+    font-weight: 600;
+}
+
+.post-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
+    color: #495057;
+}
+
+.post-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.post-table tbody tr:hover {
+    background-color: #f7f9fb;
+}
+
+/* 컬럼 너비 설정 */
+.col-number { width: 8%; }
+.col-title { width: 60%; }
+.col-author { width: 15%; }
+.col-date { width: 17%; }
+
+/* 제목 셀과 링크 */
+.title-cell {
+    text-align: left;
+}
+
+.title-cell a {
+    color: #343a40;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.title-cell a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* 게시글이 없을 때 */
+.no-posts {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* public/css/style.css - (기존 내용 아래에 추가) */
+
+/* --- 상세 컨테이너 --- */
+.detail-container {
+    /* list-container와 통일된 기본 스타일 사용 */
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 60px auto;
+}
+
+/* --- 게시글 헤더 --- */
+.post-title {
+    font-size: 2.2em;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f4f7;
+    text-align: left;
+}
+
+.post-meta {
+    font-size: 0.95em;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background-color: #e9ecef;
+    margin: 25px 0;
+}
+
+/* --- 게시글 본문 --- */
+.post-content {
+    min-height: 200px; 
+    line-height: 1.8;
+    color: #34495e;
+    padding: 15px 0;
+    text-align: left;
+    word-wrap: break-word; /* 긴 단어 처리 */
+}
+
+/* --- 수정/삭제 액션 버튼 --- */
+.post-actions {
+    margin: 20px 0;
+    text-align: right;
+}
+
+.return-actions {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.btn-danger {
+    padding: 10px 15px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-left: 10px;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+/* --- 댓글 섹션 --- */
+.comments-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #e9ecef;
+}
+
+.comments-title {
+    font-size: 1.6em;
+    color: #343a40;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* 댓글 폼 */
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.comment-submit-btn {
+    align-self: flex-end; /* 버튼을 오른쪽으로 정렬 */
+    width: auto;
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+/* 댓글 목록 스타일 */
+.comments-list {
+    padding: 0;
+}
+
+.comment-item {
+    border: 1px solid #f0f0f0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #fcfcfc;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.comment-header strong {
+    color: #2c3e50;
+    font-size: 1.05em;
+    margin-right: 15px;
+}
+
+.comment-date {
+    color: #95a5a6;
+    margin-left: auto; /* 날짜를 오른쪽으로 밀어냄 */
+}
+
+.comment-delete-form {
+    display: inline;
+    margin-left: 15px;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 0.85em;
+    padding: 0;
+}
+
+.comment-content {
+    color: #34495e;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+.no-comments, .login-prompt {
+    text-align: center;
+    color: #999;
+    padding: 15px;
+}

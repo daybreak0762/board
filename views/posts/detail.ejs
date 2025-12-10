@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title><%= post.title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="detail-container">
+        
+        <h1 class="post-title"><%= post.title %></h1>
+        
+        <div class="post-meta">
+            <span><strong>번호:</strong> <%= post.postNumber %></span>
+            <span><strong>작성자:</strong> <%= post.authorUsername %></span>
+            <span><strong>작성일:</strong> <%= post.createdAt.toLocaleString() %></span>
+        </div>
+
+        <hr class="separator">
+        
+        <div class="post-content">
+            <%- post.content.replace(/\n/g, '<br>') %> 
+        </div>
+
+        <% if (post.isAuthor) { %>
+            <div class="post-actions">
+                <a href="/posts/edit/<%= post._id %>" class="btn-secondary">수정</a>
+                <form action="/posts/delete/<%= post._id %>" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-danger" onclick="return confirm('정말 삭제하시겠습니까?');">삭제</button>
+                </form>
+            </div>
+        <% } %>
+
+        <div class="return-actions">
+            <a href="/posts" class="btn-secondary">목록으로 돌아가기</a>
+        </div>
+        
+        <hr class="separator">
+        
+        <div class="comments-section">
+            <h2 class="comments-title">댓글 (<%= comments.length %>)</h2>
+
+            <% if (isLoggedIn) { %>
+                <form action="/posts/<%= post._id %>/comments" method="POST" class="comment-form">
+                    <textarea name="content" placeholder="댓글을 입력하세요." rows="3" required></textarea>
+                    <button type="submit" class="btn-primary comment-submit-btn">댓글 작성</button>
+                </form>
+            <% } else { %>
+                <p class="login-prompt">댓글을 작성하려면 <a href="/users/login">로그인</a>해야 합니다.</p>
+            <% } %>
+
+            <div class="comments-list">
+                <% if (comments.length === 0) { %>
+                    <p class="no-comments">아직 작성된 댓글이 없습니다.</p>
+                <% } else { %>
+                    <% comments.forEach(comment => { %>
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <strong><%= comment.authorUsername %></strong> 
+                                <span class="comment-date"><%= comment.createdAt.toLocaleString() %></span>
+                                
+                                <% 
+                                // 댓글 작성자 확인 (세션의 userId와 댓글의 authorId 비교)
+                                if (userId && userId.toString() === comment.authorId.toString()) { 
+                                %>
+                                    <form action="/posts/<%= post._id %>/comments/delete/<%= comment._id %>" 
+                                          method="POST" 
+                                          class="comment-delete-form">
+                                        <button type="submit" 
+                                                class="btn-delete"
+                                                onclick="return confirm('이 댓글을 정말 삭제하시겠습니까?');">
+                                            [삭제]
+                                        </button>
+                                    </form>
+                                <% } %>
+                            </div>
+                            <p class="comment-content"><%= comment.content %></p>
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
